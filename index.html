@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ramo de tulipanes</title>
+<meta name="description" content="Descubre cinco recuerdos en los tulipanes. Al tocar la última flor se abre una carta que puedes volver a leer.">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;text-align:center;font:17px/1.45 system-ui,sans-serif}
+main{margin:auto;width:100%;padding:32px 16px 16px}
+footer{align-self:flex-end;padding:12px 20px 16px;font:12px system-ui}
+h1,h2,p{margin:0}h1,h2{font:normal clamp(38px,7vw,76px)/1.05 Georgia,serif;letter-spacing:-.045em}
+small{font:bold 11px/1.6 system-ui;letter-spacing:.2em;text-transform:uppercase}
+button,a{color:inherit;font:inherit;cursor:pointer;touch-action:manipulation}
+button{background:none;border:0;padding:0;min-height:44px;min-width:44px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+svg{display:block;width:100%;pointer-events:none}
+dialog{width:min(92%,425px);padding:32px 24px;border:none;color:inherit;background:#fffbef;box-shadow:0 18px 80px #26173536}
+dialog[open]{animation:appear .45s ease-out}
+dialog::backdrop{background:#26163385;backdrop-filter:blur(6px)}
+dialog h2{font-size:36px;margin:14px 0}
+dialog p{font:20px/1.55 Georgia,serif;white-space:pre-line}
+dialog button,.pill{background:var(--ink);color:white;padding:10px 22px;border-radius:30px;margin-top:18px;font:600 15px system-ui}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}}
+
+body{--ink:#812e46;color:var(--ink);background:radial-gradient(ellipse at 50% 40%,#fffcf4,#fae3e0)}
+main{max-width:1000px;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+header{grid-column:2;grid-row:1;align-self:end}
+h1{margin:12px 0 18px}i{display:block;color:#bd4560}
+section{grid-column:2;align-self:start;padding-top:28px}
+#memory{font:italic 23px/1.3 Georgia;max-width:320px;margin:10px auto;min-height:90px}
+figure{grid-column:1;grid-row:1/3;position:relative;width:min(100%,46svh,470px);margin:12px auto}
+figure button{position:absolute;width:23%;transform:translate(-50%,-50%) rotate(var(--a));filter:drop-shadow(2px 7px 4px #8a214229)}
+figure button svg{transition:.35s}
+figure button:hover svg{transform:translateY(-6px)}
+.done:after{content:"✓";position:absolute;bottom:8%;left:38%;background:white;border-radius:50%;width:24px;font:bold 16px/24px system-ui}
+dialog{border:6px double #d7a595}
+@media(max-width:700px){main{display:block}h1{font-size:clamp(32px,9vw,48px);margin:6px 0}i{display:inline}section{padding-top:0}#memory{font-size:20px;min-height:53px}header p{font-size:15px}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<body>
+<main>
+<header><small>❧ &nbsp; Para ti &nbsp; ❧</small><h1>Un ramo <i>de recuerdos</i></h1><p>Toca los cinco tulipanes para abrir tu carta.</p></header>
+<figure><svg viewBox="0 0 400 450" aria-hidden="true">
+<ellipse cx="200" cy="218" rx="180" ry="211" fill="none" stroke="#deac92" stroke-dasharray="3 6"/>
+<path fill="#f5cbb7" d="M46 205L205 83 361 204 238 412 153 412Z"/>
+<g stroke="#427459" stroke-width="7" fill="none">
+<path d="M58 180Q157 238 230 425M130 94L210 425M200 165L185 418M270 97L180 422M344 166Q246 257 164 423"/></g>
+<path fill="#608968" d="M181 320Q56 261 22 122Q107 170 181 320M164 267Q95 204 81 32Q138 110 164 267M210 288Q290 113 383 109Q342 221 210 288"/>
+<path fill="#396557" d="M206 305Q235 137 203 13Q161 146 206 305M209 301Q253 176 331 48Q325 174 209 301M184 327Q151 206 33 208Q86 278 184 327"/>
+<path fill="#fff8e6" d="M22 225Q147 201 256 336L236 418 150 399Z"/>
+<path fill="#f3dfc8" d="M377 207Q228 241 146 346L167 420 240 410Z"/>
+<path fill="#fffaeb" d="M59 211L192 337 136 266ZM361 213L202 338 290 239Z"/>
+<path stroke="#9f344d" stroke-width="12" fill="none" d="M143 334Q194 349 255 328M201 340C84 232 86 403 201 340C324 235 305 395 201 340Q163 354 123 428M201 340Q248 360 266 427"/>
+<circle cx="200" cy="340" r="14" fill="#cb5063"/></svg></figure>
+<section aria-live="polite"><small id="count">0 de 5 recuerdos</small><p id="memory">Cada flor guarda un instante que volvería a vivir contigo.</p><button hidden class="pill">Leer la carta</button></section>
+</main>
+<dialog aria-labelledby="title"><small>Con todo mi cariño</small><h2 id="title">Volvería a elegirte</h2><p id="last"></p><p>Si pudiera guardar un día contigo, elegiría uno cualquiera. Uno de esos en los que se nos enfría el café porque todavía queda tanto por contar.<br><br>Quiero muchos días así, contigo.</p><form method="dialog"><button>Volver al ramo</button></form></dialog>
+<footer>Hecho por Emmanuel</footer>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const recuerdos=[
+'La primera vez que se nos hizo tarde por seguir hablando.',
+'Tu risa justo antes de terminar de contarme algo gracioso.',
+'Esa mirada con la que nos dijimos todo en mitad del ruido.',
+'El primer silencio en el que me sentí en casa contigo.',
+'El día en que escuché una canción y quise que la oyeras también.'
+];
+const vistos=new Set(),carta=()=> $('dialog').showModal();
+$('.pill').onclick=carta;
+[[15,34,-30,'#df394f','#ff9e95'],[32,18,-13,'#f17678','#ffe1be'],[50,37,4,'#be214a','#ff819b'],[68,18,14,'#df4065','#ffb3b9'],[85,34,32,'#f27368','#ffcf9f']].forEach(([x,y,a,c,d],i)=>{
+ const b=document.createElement('button');
+ b.style.cssText='left:'+x+'%;top:'+y+'%;--a:'+a+'deg';
+ b.setAttribute('aria-label','Tulipán '+(i+1));
+ b.innerHTML=`<svg viewBox="0 0 100 128"><defs><linearGradient id="p${i}" x2=".25" y2="1"><stop stop-color="${d}"/><stop offset="1" stop-color="${c}"/></linearGradient></defs>
+ <path fill="${c}" d="M10 70Q12 20 51 5Q94 24 90 74L50 117Z"/>
+ <path fill="url(#p${i})" d="M53 118Q-8 110 8 10Q79 39 53 118"/>
+ <path fill="url(#p${i})" stroke="${d}" d="M40 117Q35 45 92 15Q106 127 40 117"/>
+ <path fill="none" stroke="white" opacity=".4" stroke-width="3" d="M15 31Q13 79 29 94M80 39Q58 64 51 91"/></svg>`;
+ b.onclick=()=>{
+ const nuevo=!vistos.has(i);
+ vistos.add(i);b.className='done';b.setAttribute('aria-label','Tulipán '+(i+1)+', leído');
+ $('#memory').textContent=recuerdos[i];$('#count').textContent=vistos.size+' de 5 recuerdos';
+ if(vistos.size===5&&nuevo){$('.pill').hidden=false;$('#last').textContent=recuerdos[i]+'\n\n';carta()}
+ };
+ $('figure').append(b);
+});
+</script>
+</body></html>
