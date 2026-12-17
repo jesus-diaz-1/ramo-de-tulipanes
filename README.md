@@ -1,11 +1,9 @@
 # Ramo de tulipanes
 
-Descubre cinco recuerdos en los tulipanes. Al tocar la última flor se abre una carta que puedes volver a leer.
-
-Abre `index.html` directamente en el navegador. Usa el tacto o Tab y Enter para los botones. Recarga para empezar de nuevo.
+Toca los cinco tulipanes para juntarlos. Cada flor guarda una frase. Al final pulsa el lazo o Desatar el lazo para leer la carta.
 
 ## Edición
 
-Cambia las cinco frases de `recuerdos` y el texto en `<dialog>`. El CSS, las ilustraciones y el JavaScript están dentro de `index.html`. Guarda en UTF-8 y prueba en móvil antes de subir el cambio a `main`. GitHub Pages usa la raíz de esa rama.
+Edita las cinco frases de `recuerdos` y la carta en `<dialog>`.
 
-Sin dependencias, cookies ni analítica. Todo lo que subas al repositorio será público.
+Los estilos, ilustraciones y controles viven en `index.html`. Guarda en UTF-8 y publica desde la raíz de `main` en GitHub Pages. Usa Tab y Enter o la pantalla táctil. Se respeta la preferencia de movimiento reducido. El repositorio es público, evita datos privados.

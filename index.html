@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-version="2">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ramo de tulipanes</title>
@@ -38,41 +38,57 @@ figure button:hover svg{transform:translateY(-6px)}
 dialog{border:6px double #d7a595}
 @media(max-width:700px){main{display:block}h1{font-size:clamp(32px,9vw,48px);margin:6px 0}i{display:inline}section{padding-top:0}#memory{font-size:20px;min-height:53px}header p{font-size:15px}}
 
+figure button{-webkit-tap-highlight-color:transparent}figure button,#stems path,#bow{transition:all .65s cubic-bezier(.16,.8,.25,1)}
+#bow{transform-origin:200px 340px;opacity:.65;transform:scale(.8)}
+.ready #bow{opacity:1;transform:scale(1.08)}
+.open #bow{opacity:0;transform:translateY(55px) scaleX(1.6)}
+#knot{left:50%;top:76%;width:46%;height:21%;--a:0deg}
+.done:after{content:'♥';color:#a32e52}
+#memory{min-height:0}.pill{margin-top:12px}
+figure button:not(.done):not(#knot) svg{animation:breathe 3s ease-in-out infinite alternate}
+@keyframes breathe{to{transform:translateY(-5px) rotate(3deg)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 <body>
 <main>
-<header><small>❧ &nbsp; Para ti &nbsp; ❧</small><h1>Un ramo <i>de recuerdos</i></h1><p>Toca los cinco tulipanes para abrir tu carta.</p></header>
+<header><small>❧ &nbsp; Para ti &nbsp; ❧</small><h1>Me gustas <i>así de cerca</i></h1></header>
 <figure><svg viewBox="0 0 400 450" aria-hidden="true">
 <ellipse cx="200" cy="218" rx="180" ry="211" fill="none" stroke="#deac92" stroke-dasharray="3 6"/>
 <path fill="#f5cbb7" d="M46 205L205 83 361 204 238 412 153 412Z"/>
 <g stroke="#427459" stroke-width="7" fill="none">
-<path d="M58 180Q157 238 230 425M130 94L210 425M200 165L185 418M270 97L180 422M344 166Q246 257 164 423"/></g>
+<g id="stems"></g></g>
 <path fill="#608968" d="M181 320Q56 261 22 122Q107 170 181 320M164 267Q95 204 81 32Q138 110 164 267M210 288Q290 113 383 109Q342 221 210 288"/>
 <path fill="#396557" d="M206 305Q235 137 203 13Q161 146 206 305M209 301Q253 176 331 48Q325 174 209 301M184 327Q151 206 33 208Q86 278 184 327"/>
 <path fill="#fff8e6" d="M22 225Q147 201 256 336L236 418 150 399Z"/>
 <path fill="#f3dfc8" d="M377 207Q228 241 146 346L167 420 240 410Z"/>
 <path fill="#fffaeb" d="M59 211L192 337 136 266ZM361 213L202 338 290 239Z"/>
-<path stroke="#9f344d" stroke-width="12" fill="none" d="M143 334Q194 349 255 328M201 340C84 232 86 403 201 340C324 235 305 395 201 340Q163 354 123 428M201 340Q248 360 266 427"/>
-<circle cx="200" cy="340" r="14" fill="#cb5063"/></svg></figure>
-<section aria-live="polite"><small id="count">0 de 5 recuerdos</small><p id="memory">Cada flor guarda un instante que volvería a vivir contigo.</p><button hidden class="pill">Leer la carta</button></section>
+<g id="bow"><path stroke="#9f344d" stroke-width="12" fill="none" d="M143 334Q194 349 255 328M201 340C84 232 86 403 201 340C324 235 305 395 201 340Q163 354 123 428M201 340Q248 360 266 427"/>
+<circle cx="200" cy="340" r="14" fill="#cb5063"/></g></svg></figure>
+<section aria-live="polite"><small id="count">Cinco tulipanes</small><p id="memory">Para ese lugar de tu mesa donde da el sol.</p><button hidden class="pill">Desatar el lazo</button></section>
 </main>
-<dialog aria-labelledby="title"><small>Con todo mi cariño</small><h2 id="title">Volvería a elegirte</h2><p id="last"></p><p>Si pudiera guardar un día contigo, elegiría uno cualquiera. Uno de esos en los que se nos enfría el café porque todavía queda tanto por contar.<br><br>Quiero muchos días así, contigo.</p><form method="dialog"><button>Volver al ramo</button></form></dialog>
+<dialog aria-labelledby="title"><small>Con todo mi cariño</small><h2 id="title">¿Te quedas otro ratito?</h2><p>Siempre que nos despedimos me acuerdo de algo más que quería contarte. A veces hasta me lo invento, te confieso, por tenerte cinco minutos más en la puerta.<br><br>Un día quiero que cerremos esa puerta por dentro y que los dos dejemos las llaves en el mismo platito.</p><form method="dialog"><button>Volver al ramo</button></form></dialog>
 <footer>Hecho por Emmanuel</footer>
 <script>
 'use strict';
 const $=s=>document.querySelector(s);
 const recuerdos=[
-'La primera vez que se nos hizo tarde por seguir hablando.',
-'Tu risa justo antes de terminar de contarme algo gracioso.',
-'Esa mirada con la que nos dijimos todo en mitad del ruido.',
-'El primer silencio en el que me sentí en casa contigo.',
-'El día en que escuché una canción y quise que la oyeras también.'
+'Me encanta cuando me buscas la mano sin dejar de hablar.',
+'Me tienes sonriendo en la calle, contestando tus audios en voz baja.',
+'Cuando te ríes a mitad de un beso me dan ganas de empezar de nuevo.',
+'Ya tengo la costumbre de dejarte el lado de la banqueta que da a la sombra.',
+'Si te duermes en mi hombro, me paso de parada con gusto.'
 ];
 const vistos=new Set(),carta=()=> $('dialog').showModal();
-$('.pill').onclick=carta;
+$('.pill').onclick=()=>{
+ $('figure').classList.add('open');
+ knot.hidden=true;$('.pill').textContent='Volver a leer';
+ setTimeout(carta,matchMedia('(prefers-reduced-motion:reduce)').matches?0:450);
+};
 [[15,34,-30,'#df394f','#ff9e95'],[32,18,-13,'#f17678','#ffe1be'],[50,37,4,'#be214a','#ff819b'],[68,18,14,'#df4065','#ffb3b9'],[85,34,32,'#f27368','#ffcf9f']].forEach(([x,y,a,c,d],i)=>{
  const b=document.createElement('button');
+ const stem=document.createElementNS('http://www.w3.org/2000/svg','path');
+ stem.setAttribute('d','M'+x*4+' '+y*4.5+' Q'+(x*3+50)+' 263 '+(240-i*20)+' 423');
+ $('#stems').append(stem);
  b.style.cssText='left:'+x+'%;top:'+y+'%;--a:'+a+'deg';
  b.setAttribute('aria-label','Tulipán '+(i+1));
  b.innerHTML=`<svg viewBox="0 0 100 128"><defs><linearGradient id="p${i}" x2=".25" y2="1"><stop stop-color="${d}"/><stop offset="1" stop-color="${c}"/></linearGradient></defs>
@@ -83,10 +99,18 @@ $('.pill').onclick=carta;
  b.onclick=()=>{
  const nuevo=!vistos.has(i);
  vistos.add(i);b.className='done';b.setAttribute('aria-label','Tulipán '+(i+1)+', leído');
- $('#memory').textContent=recuerdos[i];$('#count').textContent=vistos.size+' de 5 recuerdos';
- if(vistos.size===5&&nuevo){$('.pill').hidden=false;$('#last').textContent=recuerdos[i]+'\n\n';carta()}
+ $('#memory').textContent=recuerdos[i];$('#count').textContent=vistos.size===5?'Una carta para ti':vistos.size+' / 5';
+ if(nuevo){
+ const shift=(50-x)*.19;
+ b.style.left=(x+shift)+'%';b.style.top=(y+4)+'%';
+ stem.style.transform='translate('+shift*4+'px,16px)';
+ }
+ if(vistos.size===5&&nuevo){$('.pill').hidden=false;knot.hidden=false;$('figure').classList.add('ready')}
  };
  $('figure').append(b);
 });
+const knot=document.createElement('button');
+knot.id='knot';knot.setAttribute('aria-label','Desatar el lazo');knot.hidden=true;
+knot.onclick=()=>$('.pill').click();$('figure').append(knot);
 </script>
 </body></html>
